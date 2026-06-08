@@ -11,6 +11,9 @@ __pycache__/
 # Raw market data
 data/raw/
 
+# Generated feature data
+data/features.csv
+
 # OS junk
 .DS_Store
 Thumbs.db
