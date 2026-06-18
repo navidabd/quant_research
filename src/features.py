@@ -13,7 +13,7 @@ ROLLING_WINDOW = 50   # rows, for rolling order-flow / volatility features
 # Time-based target horizons, in SECONDS.
 # For each horizon h, target = midprice at (t+h) - midprice at (t)
 # where "midprice at (t+h)" = last known book midprice at or before t+h.
-TARGET_HORIZONS_SEC = list(range(1, 41, 2))   # 1,3,5,...,39
+TARGET_HORIZONS_SEC = list(range(1, 11))   # 1,2,3,...,10
 
 # -------------------------
 # LOAD
@@ -236,8 +236,8 @@ for h in TARGET_HORIZONS_SEC:
     n = df[col].notna().sum()
     print(f"  {h:3d}s : {n} / {len(df)} rows have a valid target")
 
-print("\n--- Sample target stats (1s, 11s, 39s) ---")
-for h in [1, 11, 39]:
+print("\n--- Sample target stats (1s, 5s, 10s) ---")
+for h in [1, 5, 10]:
     col = f"target_ret_{h}s"
     print(f"\n{col}:")
     print(df[col].describe())

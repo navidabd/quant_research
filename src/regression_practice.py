@@ -37,9 +37,11 @@ SHORTLIST = [
     "weighted_mid_dev",
     "ofi",
     "trade_imbalance",
-    "recent_signed_volume",
-    "rolling_volatility",
 ]
+# rolling_volatility excluded: nonlinearity_check.py found a weak,
+# non-linear (U-shaped) relationship with forward returns - not a
+# clean directional signal. Set aside for a future volatility-
+# prediction task (different target), not deleted from the data.
 
 HORIZON_SHORT = 1    # seconds
 HORIZON_LONG  = 15   # seconds
